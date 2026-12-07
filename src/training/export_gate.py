@@ -21,7 +21,7 @@ def validate_export_version(
             "FTU export has no passed source-input gate; finish the train-only "
             "physical/representation checks before model training."
         )
-    if config.get("representation") not in {"proposed", "target_edacm_vmd"}:
+    if config.get("representation") not in {"proposed", "target_edacm_vmd", "integrated_mti_edacm_hr_adavmd"}:
         return
     actual = config.get("decomposition_algorithm_version")
     if actual != DECOMPOSITION_ALGORITHM_VERSION and not allow_legacy:

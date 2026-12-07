@@ -37,3 +37,19 @@ result = pipeline.predict(complex_stream, sample_rate_hz, window_starts,
 输出NPZ包括原始起点、起点秒数、raw BPM和EWMA BPM；JSON记录输入、权重、输出哈希及参考未读取身份。窗口编号按调用输入的完整起点序列生成；不要用它重新编号经过标签筛选的窗口。
 
 波形采用整记录零相位滤波，属于离线处理；EWMA按一条物理记录重置，不能宣称整体是严格在线算法。保留代码和权重兼容不意味着已证明源域、跨域或新设备精度。不得用目标标签重新挑选权重或真值校准。
+
+## 复数 ROI 时频模型
+
+对于 10、20 或 30 Hz 的复数 ROI，每窗取 12.8 秒，数组形状为（帧数，空间单元数）。窗口先统一为 10 Hz，再执行两脉冲 MTI、逐单元 EDACM、空间平均及 HR-AdaVMD。CycleDistribution 的时间分支建模候选周期，频率分支沿有序频点卷积。固定权重的单窗预测如下。
+
+```python
+import torch
+from src.models.cycle_distribution import CycleDistribution
+from src.inference.cycle_distribution import predict_complex_window
+
+model = CycleDistribution()
+model.load_state_dict(torch.load(checkpoint_path, map_location="cpu", weights_only=True))
+bpm = predict_complex_window(model, complex_roi, native_rate_hz=20)
+```
+
+模型使用 35 个离散 BPM 网格点的概率期望读出。源域权重、无标签一致性适配权重和目标训练集监督权重均可由此入口加载，使用时应记录所选权重的实验身份。

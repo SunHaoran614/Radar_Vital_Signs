@@ -110,6 +110,7 @@ def parse_args() -> argparse.Namespace:
         choices=[
             "proposed",
             "target_edacm_vmd",
+            "integrated_mti_edacm_hr_adavmd",
             "target_edacm",
             "log_magnitude",
             "magnitude",

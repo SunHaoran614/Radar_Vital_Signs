@@ -1,0 +1,27 @@
+{
+  "frontend": {
+    "clutter": "two_pulse_mti",
+    "phase": "edacm",
+    "decomposition": "hr_adavmd",
+    "mode_count": 7,
+    "hr_band_hz": [0.75, 2.5],
+    "sampling_rate_hz": 20.0
+  },
+  "backbone": {
+    "name": "cycleformer",
+    "time_channels": 7,
+    "freq_channels": 7,
+    "time_length": 128,
+    "frequency_length": 65,
+    "d_model": 16,
+    "nhead": 2,
+    "num_layers": 1,
+    "dim_feedforward": 32,
+    "dropout": 0.1,
+    "use_frequency_domain": true
+  },
+  "diagnostic_protocol": {
+    "target_test_labels_used_for": ["training", "stopping", "scoring"],
+    "independent_generalization": false
+  }
+}

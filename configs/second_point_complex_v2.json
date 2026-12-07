@@ -1,0 +1,20 @@
+{
+  "window_seconds": 12.8,
+  "resample_complex_hz": 10,
+  "frontend": "two_pulse_mti_edacm_hr_adavmd",
+  "hr_band_hz": [0.75, 2.5],
+  "mode_count": 7,
+  "backbone": "CycleDistribution",
+  "seed": 20261122,
+  "source_steps": 180,
+  "adapt_steps": 80,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "target_train_windows_per_record_max": 4,
+  "supervised_loss": "smooth_l1_bpm",
+  "unlabeled_loss": "polarity_cdf_l1",
+  "supervised_adaptation": "smooth_l1_bpm_plus_polarity_cdf_l1",
+  "checkpoint_selection": "fixed_final_step",
+  "source_holdout": "last_sorted_FTU_train_subject",
+  "test_role": "score_only_historically_exposed"
+}

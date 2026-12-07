@@ -20,6 +20,7 @@ from src.features.hr_adavmd import (
     DEFAULT_VMD_TOL,
     hr_adavmd_decompose,
 )
+from src.features.integrated_frontend import build_integrated_features
 
 DEFAULT_SAMPLING_RATE_HZ = 20.0
 DEFAULT_RDA_REPRESENTATION = "log_magnitude"
@@ -86,6 +87,12 @@ def radar_to_feature_bundle(
     vmd_init_profile: str = "legacy",
     include_rda: bool = True,
 ) -> Dict[str, Any]:
+    if representation == "integrated_mti_edacm_hr_adavmd":
+        return build_integrated_features(
+            radar.reshape(len(radar), -1),
+            sampling_rate_hz=DEFAULT_SAMPLING_RATE_HZ,
+            hr_band_hz=hr_band_hz, vmd_init_profile=vmd_init_profile,
+        )
     if representation == "real_imag":
         x = np.stack([np.real(radar), np.imag(radar)], axis=0).astype(np.float32)
     elif representation == "magnitude":
